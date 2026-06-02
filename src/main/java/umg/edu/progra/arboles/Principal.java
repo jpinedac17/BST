@@ -28,11 +28,13 @@ public class Principal {
          *        10
          */
         int[] valores = { 50, 30, 70, 20, 40, 60, 80, 10 };
+
         for (int v : valores) {
             arbol.insertar(v);
         }
 
         System.out.println("===== Arbol Binario de Busqueda =====");
+
         System.out.println("Tamanio: " + arbol.tamanio());
         System.out.println("Altura:  " + arbol.altura());
         System.out.println("Minimo:  " + arbol.minimo());
@@ -43,6 +45,7 @@ public class Principal {
         arbol.imprimirArbol();
 
         System.out.println("\n--- Recorridos ---");
+
         System.out.print("InOrden    (ascendente): ");
         arbol.inOrden();
 
@@ -56,42 +59,102 @@ public class Principal {
         arbol.recorridoPorNiveles();
 
         System.out.println("\n--- Busquedas ---");
+
         System.out.println("Contiene 40? " + arbol.contiene(40));
         System.out.println("Contiene 99? " + arbol.contiene(99));
 
+        /*
+         * =========================================================
+         * EJERCICIOS IMPLEMENTADOS
+         * =========================================================
+         */
+
+        System.out.println("\n--- Ejercicios implementados ---");
+
+        // 1. Contar nodos recursivamente
+        System.out.println("Total de nodos recursivo: "
+                + arbol.contarNodos());
+
+        // 2. Verificar si el arbol esta balanceado
+        System.out.println("El arbol esta balanceado? "
+                + arbol.esBalanceado());
+
+        // 3. Verificar si cumple propiedad BST
+        System.out.println("El arbol es un BST valido? "
+                + arbol.esBSTValido());
+
+        // 4. Ancestro comun mas bajo
+        Nodo ancestro = arbol.ancestroComunMasBajo(10, 40);
+
+        if (ancestro != null) {
+            System.out.println(
+                    "Ancestro comun mas bajo entre 10 y 40: "
+                            + ancestro.dato
+            );
+        } else {
+            System.out.println("No se encontro ancestro comun.");
+        }
+
+        /*
+         * =========================================================
+         * ELIMINACIONES
+         * =========================================================
+         */
+
         System.out.println("\n--- Eliminacion ---");
+
         System.out.println("Eliminando 20 (nodo con 1 hijo)...");
         arbol.eliminar(20);
+
         System.out.print("InOrden tras eliminar 20: ");
         arbol.inOrden();
 
         System.out.println("Eliminando 30 (nodo con 2 hijos)...");
         arbol.eliminar(30);
+
         System.out.print("InOrden tras eliminar 30: ");
         arbol.inOrden();
 
         System.out.println("Eliminando 50 (raiz)...");
         arbol.eliminar(50);
+
         System.out.print("InOrden tras eliminar la raiz: ");
         arbol.inOrden();
 
-        System.out.println("\n--- Estado final ---");
+        /*
+         * =========================================================
+         * INVERSION DEL ARBOL
+         * =========================================================
+         */
+
+        System.out.println("\n--- Inversion del arbol ---");
+
+        System.out.println("\nArbol antes de invertir:");
         arbol.imprimirArbol();
-        System.out.println("Tamanio final: " + arbol.tamanio());
-        System.out.println("Altura final:  " + arbol.altura());
+
+        System.out.println("\nInvirtiendo arbol...");
+        arbol.invertir();
+
+        System.out.println("\nArbol despues de invertir:");
+        arbol.imprimirArbol();
+
+        System.out.print("InOrden despues de invertir: ");
+        arbol.inOrden();
+
+        System.out.println("El arbol sigue siendo BST valido? "
+                + arbol.esBSTValido());
 
         /*
-         * Ejercicios
-         *
-         *  1. Implementar un metodo que devuelva la cantidad TOTAL de nodos
-         *     usando recursividad (sin usar el campo 'tamanio').
-         *  2. Implementar un metodo 'esBalanceado()' que indique si el arbol
-         *     esta balanceado (diferencia de alturas <= 1 en cada nodo).
-         *  3. Implementar 'esBSTValido()' que verifique que el arbol cumple
-         *     la propiedad de BST recorriendo los nodos.
-         *  4. Implementar un metodo para encontrar el ancestro comun mas
-         *     bajo (LCA) entre dos valores.
-         *  5. Implementar la inversion del arbol (espejo).
+         * =========================================================
+         * ESTADO FINAL
+         * =========================================================
          */
+
+        System.out.println("\n--- Estado final ---");
+
+        arbol.imprimirArbol();
+
+        System.out.println("Tamanio final: " + arbol.tamanio());
+        System.out.println("Altura final:  " + arbol.altura());
     }
 }
