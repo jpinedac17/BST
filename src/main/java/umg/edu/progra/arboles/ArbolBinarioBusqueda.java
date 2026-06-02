@@ -17,6 +17,8 @@ public class ArbolBinarioBusqueda {
 
     private Nodo raiz;
     private int tamanio;
+    private int contadorK;
+    private int resultadoK;
 
     public ArbolBinarioBusqueda() {
         this.raiz = null;
@@ -450,5 +452,94 @@ public class ArbolBinarioBusqueda {
 
         invertirRecursivo(actual.izquierdo);
         invertirRecursivo(actual.derecho);
+    }
+    
+    // EJERCICIOS EXTRA
+    
+    // E1:
+    public int kEsimoMenor(int k) {
+
+        contadorK = 0;
+        resultadoK = -1;
+
+        kEsimoMenorRecursivo(raiz, k);
+
+        return resultadoK;
+    }
+    
+    private void kEsimoMenorRecursivo(Nodo actual, int k) {
+
+        if (actual == null) {
+            return;
+        }
+
+        kEsimoMenorRecursivo(actual.izquierdo, k);
+
+        contadorK++;
+
+        if (contadorK == k) {
+            resultadoK = actual.dato;
+            return;
+        }
+
+        kEsimoMenorRecursivo(actual.derecho, k);
+    }
+    
+    // E2:
+    public void imprimirRangoOrdenado(int min, int max) {
+
+        imprimirRangoOrdenadoRecursivo(raiz, min, max);
+
+        System.out.println();
+    }
+    
+    private void imprimirRangoOrdenadoRecursivo(Nodo actual, int min, int max) {
+
+        if (actual == null) {
+            return;
+        }
+
+        // Solo recorrer izquierda si podria haber valores validos
+        if (actual.dato > min) {
+            imprimirRangoOrdenadoRecursivo(actual.izquierdo, min, max);
+        }
+
+        // Imprimir si esta dentro del rango
+        if (actual.dato >= min && actual.dato <= max) {
+            System.out.print(actual.dato + " ");
+        }
+
+        // Solo recorrer derecha si podria haber valores validos
+        if (actual.dato < max) {
+            imprimirRangoOrdenadoRecursivo(actual.derecho, min, max);
+        }
+    }
+    
+    // E3:
+    public int diametro() {
+        return diametroRecursivo(raiz);
+    }
+
+    private int diametroRecursivo(Nodo actual) {
+
+        if (actual == null) {
+            return 0;
+        }
+
+        int alturaIzquierda = alturaRecursiva(actual.izquierdo);
+        int alturaDerecha = alturaRecursiva(actual.derecho);
+
+        int diametroPorActual = alturaIzquierda + alturaDerecha + 2;
+
+        int diametroIzquierdo = diametroRecursivo(actual.izquierdo);
+        int diametroDerecho = diametroRecursivo(actual.derecho);
+
+        int mayorSubarbol = diametroIzquierdo > diametroDerecho
+                ? diametroIzquierdo
+                : diametroDerecho;
+
+        return diametroPorActual > mayorSubarbol
+                ? diametroPorActual
+                : mayorSubarbol;
     }
 }

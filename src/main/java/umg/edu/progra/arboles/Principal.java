@@ -27,10 +27,23 @@ public class Principal {
          *         /
          *        10
          */
-        int[] valores = { 50, 30, 70, 20, 40, 60, 80, 10 };
+        if (args.length > 0) {
+            System.out.println("Valores recibidos desde consola:");
 
-        for (int v : valores) {
-            arbol.insertar(v);
+            for (String arg : args) {
+                int valor = Integer.parseInt(arg);
+                arbol.insertar(valor);
+                System.out.print(valor + " ");
+            }
+
+            System.out.println();
+
+        } else {
+            int[] valores = { 50, 30, 70, 20, 40, 60, 80, 10 };
+
+            for (int v : valores) {
+                arbol.insertar(v);
+            }
         }
 
         System.out.println("===== Arbol Binario de Busqueda =====");
@@ -156,5 +169,32 @@ public class Principal {
 
         System.out.println("Tamanio final: " + arbol.tamanio());
         System.out.println("Altura final:  " + arbol.altura());
+        
+        
+        // EJERCICIOS EXTRA
+        System.out.println("\n--- Ejercicios Extra ---");
+
+        ArbolBinarioBusqueda arbolExtras = new ArbolBinarioBusqueda();
+
+        int[] valoresExtras = {50, 30, 70, 20, 40, 60, 80, 10};
+
+        for (int v : valoresExtras) {
+            arbolExtras.insertar(v);
+        }
+
+        System.out.println("\n--- Ejercicio Extra E1 ---");
+        System.out.println("1er menor: " + arbolExtras.kEsimoMenor(1));
+        System.out.println("3er menor: " + arbolExtras.kEsimoMenor(3));
+        System.out.println("5to menor: " + arbolExtras.kEsimoMenor(5));
+
+        System.out.println("\n--- Ejercicio Extra E2 ---");
+        System.out.print("Valores entre 25 y 65: ");
+        arbolExtras.imprimirRangoOrdenado(25, 65);
+
+        System.out.print("Valores entre 10 y 40: ");
+        arbolExtras.imprimirRangoOrdenado(10, 40);
+
+        System.out.println("\n--- Ejercicio Extra E3 ---");
+        System.out.println("Diametro del arbol: " + arbolExtras.diametro());
     }
 }
