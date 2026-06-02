@@ -410,4 +410,26 @@ public class ArbolBinarioBusqueda {
         return esBSTValidoRecursivo(actual.izquierdo, minimo, actual.dato)
                 && esBSTValidoRecursivo(actual.derecho, actual.dato, maximo);
     }
+    
+    // Problema 4: Ancestro común más bajo (LCA)
+    public Nodo ancestroComunMasBajo(int valor1, int valor2) {
+        return ancestroComunMasBajoRecursivo(raiz, valor1, valor2);
+    }
+
+    private Nodo ancestroComunMasBajoRecursivo(Nodo actual, int valor1, int valor2) {
+
+        if (actual == null) {
+            return null;
+        }
+
+        if (valor1 < actual.dato && valor2 < actual.dato) {
+            return ancestroComunMasBajoRecursivo(actual.izquierdo, valor1, valor2);
+        }
+
+        if (valor1 > actual.dato && valor2 > actual.dato) {
+            return ancestroComunMasBajoRecursivo(actual.derecho, valor1, valor2);
+        }
+
+        return actual;
+    }
 }
