@@ -387,4 +387,27 @@ public class ArbolBinarioBusqueda {
                 && esBalanceadoRecursivo(actual.izquierdo)
                 && esBalanceadoRecursivo(actual.derecho);
     }
+    
+    // Problema 3: Validar que sea un BST
+    public boolean esBSTValido() {
+        return esBSTValidoRecursivo(raiz, null, null);
+    }
+
+    private boolean esBSTValidoRecursivo(Nodo actual, Integer minimo, Integer maximo) {
+
+        if (actual == null) {
+            return true;
+        }
+
+        if (minimo != null && actual.dato <= minimo) {
+            return false;
+        }
+
+        if (maximo != null && actual.dato >= maximo) {
+            return false;
+        }
+
+        return esBSTValidoRecursivo(actual.izquierdo, minimo, actual.dato)
+                && esBSTValidoRecursivo(actual.derecho, actual.dato, maximo);
+    }
 }
