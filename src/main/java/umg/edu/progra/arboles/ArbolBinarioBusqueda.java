@@ -432,4 +432,23 @@ public class ArbolBinarioBusqueda {
 
         return actual;
     }
+    
+    // Problema 5: Espejo del árbol (inversión)
+    public void invertir() {
+        invertirRecursivo(raiz);
+    }
+
+    private void invertirRecursivo(Nodo actual) {
+
+        if (actual == null) {
+            return;
+        }
+
+        Nodo temporal = actual.izquierdo;
+        actual.izquierdo = actual.derecho;
+        actual.derecho = temporal;
+
+        invertirRecursivo(actual.izquierdo);
+        invertirRecursivo(actual.derecho);
+    }
 }
