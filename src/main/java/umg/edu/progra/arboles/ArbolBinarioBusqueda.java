@@ -362,4 +362,29 @@ public class ArbolBinarioBusqueda {
                 + contarNodosRecursivo(actual.izquierdo)
                 + contarNodosRecursivo(actual.derecho);
     }
+    
+    // Problema 2 — ¿Está balanceado?
+    public boolean esBalanceado() {
+        return esBalanceadoRecursivo(raiz);
+    }
+    
+    private boolean esBalanceadoRecursivo(Nodo actual) {
+
+        if (actual == null) {
+            return true;
+        }
+
+        int alturaIzquierda = alturaRecursiva(actual.izquierdo);
+        int alturaDerecha = alturaRecursiva(actual.derecho);
+
+        int diferencia = alturaIzquierda - alturaDerecha;
+
+        if (diferencia < 0) {
+            diferencia = diferencia * -1;
+        }
+
+        return diferencia <= 1
+                && esBalanceadoRecursivo(actual.izquierdo)
+                && esBalanceadoRecursivo(actual.derecho);
+    }
 }
