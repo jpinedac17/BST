@@ -346,4 +346,20 @@ public class ArbolBinarioBusqueda {
             return valor;
         }
     }
+    
+    // Problema 1: Contar nodos recursivamente
+    public int contarNodos() {
+        return contarNodosRecursivo(raiz);
+    }
+    
+    private int contarNodosRecursivo(Nodo actual) {
+
+        if (actual == null) {
+            return 0;
+        }
+
+        return 1
+                + contarNodosRecursivo(actual.izquierdo)
+                + contarNodosRecursivo(actual.derecho);
+    }
 }
